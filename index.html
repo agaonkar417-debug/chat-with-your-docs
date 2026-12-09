@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.anthropic.com; base-uri 'none'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Chat with your docs — Flask</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23176b5b'/><path d='M8 10h16M8 16h12M8 22h9' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>Chat with your docs</h1>
+          <p id="corpus-meta" class="muted">Loading index…</p>
+        </div>
+      </div>
+      <nav>
+        <a id="report-link" href="#" target="_blank" rel="noopener">Eval report</a>
+        <a id="repo-link" href="#" target="_blank" rel="noopener">GitHub</a>
+        <button id="settings-btn" class="ghost" type="button" aria-expanded="false" aria-controls="settings">Settings</button>
+      </nav>
+    </header>
+
+    <section id="settings" class="settings" hidden>
+      <div class="field">
+        <label for="api-key">Anthropic API key</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+        <label class="check"><input id="remember-key" type="checkbox" /> Remember on this device</label>
+        <p class="hint">Sent only from your browser straight to api.anthropic.com. Without a key the app runs in retrieval-only mode and shows the top passages.</p>
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <select id="model"></select>
+        <label for="effort">Effort</label>
+        <select id="effort">
+          <option value="low">low (fastest)</option>
+          <option value="medium" selected>medium</option>
+          <option value="high">high</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="topk">Passages per question: <output id="topk-out">6</output></label>
+        <input id="topk" type="range" min="2" max="12" value="6" />
+        <label class="check"><input id="redteam" type="checkbox" /> Red-team mode: include 4 planted prompt-injection docs</label>
+        <label class="check"><input id="quarantine" type="checkbox" checked /> Quarantine passages the injection scanner flags</label>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="chat" aria-label="Conversation">
+        <div id="thread" class="thread" aria-live="polite">
+          <div class="welcome">
+            <h2>Ask the Flask codebase anything</h2>
+            <p>Answers come from the Flask 3.1.3 source and documentation, with citations you can click to see the exact lines.</p>
+            <div id="examples" class="examples"></div>
+          </div>
+        </div>
+        <form id="ask" class="ask">
+          <textarea id="q" rows="1" placeholder="e.g. How do I register a blueprint under /admin?" required></textarea>
+          <button id="send" type="submit">Ask</button>
+        </form>
+        <p id="mode" class="mode muted"></p>
+      </section>
+      <aside class="sources" aria-label="Sources">
+        <h2>Sources</h2>
+        <p class="muted" id="sources-hint">Retrieved passages for the selected answer appear here.</p>
+        <ol id="source-list"></ol>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

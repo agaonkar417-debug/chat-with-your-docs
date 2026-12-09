@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/index.json
+eval/results/e2e.mock.json
+.env

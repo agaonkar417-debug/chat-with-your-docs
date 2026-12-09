@@ -1,0 +1,23 @@
+{
+  "name": "chat-with-your-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RAG assistant over a real codebase (Flask) with citations, evals and prompt-injection tests.",
+  "scripts": {
+    "ingest": "node scripts/ingest.mjs",
+    "dev": "vite",
+    "build": "node scripts/ingest.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node --test \"test/*.test.mjs\"",
+    "eval": "node scripts/ingest.mjs && node eval/retrieval_eval.mjs && node eval/injection_eval.mjs && node eval/report.mjs",
+    "eval:e2e": "node scripts/ingest.mjs && node eval/e2e_eval.mjs && node eval/report.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

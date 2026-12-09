@@ -1,0 +1,1949 @@
+{
+  "corpus": "Flask 3.1.3 (src + docs + CHANGES)",
+  "chunks": 844,
+  "questions": 38,
+  "default": "fusion",
+  "perQueryMs": 1.54,
+  "results": [
+    {
+      "variant": "plain",
+      "all": {
+        "n": 38,
+        "hit1": 0.6052631578947368,
+        "hit3": 0.7894736842105263,
+        "hit5": 0.9210526315789473,
+        "mrr10": 0.725689223057644,
+        "recall5": 0.7543859649122807
+      },
+      "lexical": {
+        "n": 24,
+        "hit1": 0.7083333333333334,
+        "hit3": 0.8333333333333334,
+        "hit5": 0.9166666666666666,
+        "mrr10": 0.8024801587301588,
+        "recall5": 0.7916666666666666
+      },
+      "paraphrase": {
+        "n": 14,
+        "hit1": 0.42857142857142855,
+        "hit3": 0.7142857142857143,
+        "hit5": 0.9285714285714286,
+        "mrr10": 0.594047619047619,
+        "recall5": 0.6904761904761906
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "style": "lexical",
+          "q": "How do I register a blueprint under a URL prefix?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:123",
+            "flask/docs/blueprints.rst:84",
+            "flask/docs/patterns/appfactories.rst:22"
+          ]
+        },
+        {
+          "id": "q02",
+          "style": "lexical",
+          "q": "What is SECRET_KEY used for?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/quickstart.rst:768",
+            "flask/docs/config.rst:114",
+            "flask/docs/tutorial/deploy.rst:51"
+          ]
+        },
+        {
+          "id": "q03",
+          "style": "lexical",
+          "q": "How does send_from_directory protect against path traversal?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:533",
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/patterns/favicon.rst:1"
+          ]
+        },
+        {
+          "id": "q04",
+          "style": "paraphrase",
+          "q": "When does Flask create the application context, and when is it torn down?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/app.py:329",
+            "flask/docs/appcontext.rst:140",
+            "flask/docs/api.rst:433"
+          ]
+        },
+        {
+          "id": "q05",
+          "style": "lexical",
+          "q": "What is flask.g and how long does data stored on it live?",
+          "rank": 6,
+          "recall5": 0,
+          "top3": [
+            "flask/docs/tutorial/views.rst:211",
+            "flask/CHANGES.rst:1207",
+            "flask/docs/web-security.rst:103"
+          ]
+        },
+        {
+          "id": "q06",
+          "style": "lexical",
+          "q": "How do I generate an absolute URL with url_for?",
+          "rank": 5,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/blueprints.rst:191",
+            "flask/docs/lifecycle.rst:110",
+            "flask/src/flask/cli.py:1067"
+          ]
+        },
+        {
+          "id": "q07",
+          "style": "paraphrase",
+          "q": "How can I show my own page when a URL is not found?",
+          "rank": 4,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/blueprints.rst:48",
+            "flask/docs/blueprints.rst:84",
+            "flask/docs/api.rst:586"
+          ]
+        },
+        {
+          "id": "q08",
+          "style": "lexical",
+          "q": "What does MAX_CONTENT_LENGTH limit?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/wrappers.py:59",
+            "flask/docs/config.rst:320",
+            "flask/docs/patterns/fileuploads.rst:128"
+          ]
+        },
+        {
+          "id": "q09",
+          "style": "lexical",
+          "q": "How do I make the session last longer with PERMANENT_SESSION_LIFETIME?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:223",
+            "flask/src/flask/sansio/app.py:198",
+            "flask/docs/web-security.rst:212"
+          ]
+        },
+        {
+          "id": "q10",
+          "style": "lexical",
+          "q": "How do class-based views work with MethodView?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/views.rst:1",
+            "flask/docs/views.rst:228",
+            "flask/docs/async-await.rst:1"
+          ]
+        },
+        {
+          "id": "q11",
+          "style": "lexical",
+          "q": "Which signal is sent when a request starts, and how do I subscribe to it?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/api.rst:382",
+            "flask/docs/signals.rst:27",
+            "flask/docs/reqcontext.rst:88"
+          ]
+        },
+        {
+          "id": "q12",
+          "style": "paraphrase",
+          "q": "How can I send a large response to the client piece by piece instead of all at once?",
+          "rank": 5,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:205",
+            "flask/docs/testing.rst:83",
+            "flask/docs/quickstart.rst:598"
+          ]
+        },
+        {
+          "id": "q13",
+          "style": "lexical",
+          "q": "How do I flash a message and show it in the template?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/flashing.rst:91",
+            "flask/docs/tutorial/templates.rst:38",
+            "flask/docs/patterns/flashing.rst:14"
+          ]
+        },
+        {
+          "id": "q14",
+          "style": "paraphrase",
+          "q": "How should I structure an app so I can create several instances with different settings, e.g. for testing?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/appfactories.rst:1",
+            "flask/docs/config.rst:634",
+            "flask/docs/tutorial/tests.rst:136"
+          ]
+        },
+        {
+          "id": "q15",
+          "style": "paraphrase",
+          "q": "How do I let users upload files and only accept certain extensions?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:14",
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/api.rst:586"
+          ]
+        },
+        {
+          "id": "q16",
+          "style": "lexical",
+          "q": "How do I add a custom command to the flask CLI?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/cli.rst:318",
+            "flask/docs/cli.rst:421",
+            "flask/docs/cli.rst:444"
+          ]
+        },
+        {
+          "id": "q17",
+          "style": "lexical",
+          "q": "How do I configure logging before the app is created with dictConfig?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/logging.rst:27",
+            "flask/docs/logging.rst:59",
+            "flask/docs/logging.rst:145"
+          ]
+        },
+        {
+          "id": "q18",
+          "style": "lexical",
+          "q": "Can I write async view functions in Flask?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/async-await.rst:1",
+            "flask/docs/async-await.rst:27",
+            "flask/docs/async-await.rst:86"
+          ]
+        },
+        {
+          "id": "q19",
+          "style": "lexical",
+          "q": "How do I run Flask in production with gunicorn?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/cli.rst:68",
+            "flask/docs/deploying/gunicorn.rst:1",
+            "flask/docs/deploying/gunicorn.rst:74"
+          ]
+        },
+        {
+          "id": "q20",
+          "style": "paraphrase",
+          "q": "My app runs behind nginx and sees the wrong client IP and scheme. How do I fix that?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/proxy_fix.rst:1",
+            "flask/docs/quickstart.rst:876",
+            "flask/docs/deploying/nginx.rst:41"
+          ]
+        },
+        {
+          "id": "q21",
+          "style": "lexical",
+          "q": "What does before_request do and what happens if it returns a value?",
+          "rank": 4,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/quickstart.rst:505",
+            "flask/src/flask/app.py:1271",
+            "flask/docs/config.rst:266"
+          ]
+        },
+        {
+          "id": "q22",
+          "style": "lexical",
+          "q": "How does the tutorial initialize the SQLite database with an init-db command?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/database.rst:195",
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:147"
+          ]
+        },
+        {
+          "id": "q23",
+          "style": "paraphrase",
+          "q": "Which HTTP security headers does Flask recommend setting?",
+          "rank": 2,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/web-security.rst:153",
+            "flask/docs/web-security.rst:163",
+            "flask/docs/web-security.rst:175"
+          ]
+        },
+        {
+          "id": "q24",
+          "style": "lexical",
+          "q": "What is url_value_preprocessor used for?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:558",
+            "flask/src/flask/sansio/blueprints.py:612",
+            "flask/docs/patterns/urlprocessors.rst:64"
+          ]
+        },
+        {
+          "id": "q25",
+          "style": "lexical",
+          "q": "How do I inject variables into every template with a context processor?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:167",
+            "flask/src/flask/sansio/scaffold.py:541",
+            "flask/src/flask/app.py:506"
+          ]
+        },
+        {
+          "id": "q26",
+          "style": "lexical",
+          "q": "What does the SERVER_NAME config do?",
+          "rank": 7,
+          "recall5": 0,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/config.rst:704",
+            "flask/src/flask/app.py:425"
+          ]
+        },
+        {
+          "id": "q27",
+          "style": "paraphrase",
+          "q": "Where should I keep config files and data that must not be committed to version control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/factory.rst:78",
+            "flask/docs/tutorial/layout.rst:1",
+            "flask/docs/config.rst:742"
+          ]
+        },
+        {
+          "id": "q28",
+          "style": "lexical",
+          "q": "How do I customize JSON serialization with a JSON provider?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/CHANGES.rst:285",
+            "flask/src/flask/json/provider.py:1",
+            "flask/CHANGES.rst:1176"
+          ]
+        },
+        {
+          "id": "q29",
+          "style": "paraphrase",
+          "q": "How do I write tests that send fake requests to my app?",
+          "rank": 5,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/reqcontext.rst:221",
+            "flask/docs/tutorial/tests.rst:167",
+            "flask/docs/testing.rst:1"
+          ]
+        },
+        {
+          "id": "q30",
+          "style": "lexical",
+          "q": "How are session cookies signed by SecureCookieSessionInterface?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:284",
+            "flask/src/flask/sessions.py:57",
+            "flask/docs/web-security.rst:212"
+          ]
+        },
+        {
+          "id": "q31",
+          "style": "lexical",
+          "q": "What does make_response let me do in a view?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/src/flask/helpers.py:146",
+            "flask/src/flask/app.py:1218"
+          ]
+        },
+        {
+          "id": "q32",
+          "style": "lexical",
+          "q": "What does SESSION_COOKIE_SAMESITE control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/config.rst:421",
+            "flask/src/flask/sessions.py:337",
+            "flask/src/flask/sessions.py:208"
+          ]
+        },
+        {
+          "id": "q33",
+          "style": "paraphrase",
+          "q": "What changed in Flask version 3.1.0?",
+          "rank": null,
+          "recall5": 0,
+          "top3": [
+            "flask/CHANGES.rst:103",
+            "flask/CHANGES.rst:359",
+            "flask/src/flask/cli.py:600"
+          ]
+        },
+        {
+          "id": "q34",
+          "style": "lexical",
+          "q": "How do I stop a request early with an HTTP error using abort?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/quickstart.rst:640",
+            "flask/docs/errorhandling.rst:1",
+            "flask/docs/errorhandling.rst:258"
+          ]
+        },
+        {
+          "id": "q35",
+          "style": "paraphrase",
+          "q": "How do I keep the request available inside a generator that streams a response?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:63",
+            "flask/docs/patterns/streaming.rst:49",
+            "flask/docs/web-security.rst:103"
+          ]
+        },
+        {
+          "id": "q36",
+          "style": "paraphrase",
+          "q": "How do I break a big application into smaller reusable components?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/packages.rst:21",
+            "flask/docs/patterns/packages.rst:127",
+            "flask/docs/blueprints.rst:1"
+          ]
+        },
+        {
+          "id": "q37",
+          "style": "paraphrase",
+          "q": "How do I turn on the interactive debugger and auto reload during development?",
+          "rank": 3,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/src/flask/sansio/app.py:549",
+            "flask/docs/server.rst:1",
+            "flask/docs/quickstart.rst:87"
+          ]
+        },
+        {
+          "id": "q38",
+          "style": "paraphrase",
+          "q": "How do I close the database connection automatically at the end of each request?",
+          "rank": 1,
+          "recall5": 0.3333333333333333,
+          "top3": [
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:75",
+            "flask/docs/tutorial/database.rst:24"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "code",
+      "all": {
+        "n": 38,
+        "hit1": 0.5526315789473685,
+        "hit3": 0.8947368421052632,
+        "hit5": 0.9210526315789473,
+        "mrr10": 0.7083333333333333,
+        "recall5": 0.8026315789473685
+      },
+      "lexical": {
+        "n": 24,
+        "hit1": 0.5833333333333334,
+        "hit3": 0.9166666666666666,
+        "hit5": 0.9166666666666666,
+        "mrr10": 0.736111111111111,
+        "recall5": 0.8125
+      },
+      "paraphrase": {
+        "n": 14,
+        "hit1": 0.5,
+        "hit3": 0.8571428571428571,
+        "hit5": 0.9285714285714286,
+        "mrr10": 0.6607142857142857,
+        "recall5": 0.7857142857142857
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "style": "lexical",
+          "q": "How do I register a blueprint under a URL prefix?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/blueprints.py:41",
+            "flask/docs/blueprints.rst:123",
+            "flask/src/flask/sansio/blueprints.py:164"
+          ]
+        },
+        {
+          "id": "q02",
+          "style": "lexical",
+          "q": "What is SECRET_KEY used for?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/deploy.rst:51",
+            "flask/docs/quickstart.rst:768",
+            "flask/src/flask/sessions.py:303"
+          ]
+        },
+        {
+          "id": "q03",
+          "style": "lexical",
+          "q": "How does send_from_directory protect against path traversal?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:533",
+            "flask/docs/patterns/favicon.rst:1",
+            "flask/src/flask/helpers.py:407"
+          ]
+        },
+        {
+          "id": "q04",
+          "style": "paraphrase",
+          "q": "When does Flask create the application context, and when is it torn down?",
+          "rank": 4,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/app.py:329",
+            "flask/docs/api.rst:433",
+            "flask/src/flask/app.py:1360"
+          ]
+        },
+        {
+          "id": "q05",
+          "style": "lexical",
+          "q": "What is flask.g and how long does data stored on it live?",
+          "rank": null,
+          "recall5": 0,
+          "top3": [
+            "flask/docs/tutorial/views.rst:211",
+            "flask/docs/testing.rst:83",
+            "flask/docs/gevent.rst:1"
+          ]
+        },
+        {
+          "id": "q06",
+          "style": "lexical",
+          "q": "How do I generate an absolute URL with url_for?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/blueprints.rst:191",
+            "flask/src/flask/helpers.py:186",
+            "flask/docs/quickstart.rst:237"
+          ]
+        },
+        {
+          "id": "q07",
+          "style": "paraphrase",
+          "q": "How can I show my own page when a URL is not found?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:284",
+            "flask/docs/blueprints.rst:48",
+            "flask/docs/quickstart.rst:640"
+          ]
+        },
+        {
+          "id": "q08",
+          "style": "lexical",
+          "q": "What does MAX_CONTENT_LENGTH limit?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/wrappers.py:59",
+            "flask/docs/config.rst:320",
+            "flask/docs/patterns/fileuploads.rst:128"
+          ]
+        },
+        {
+          "id": "q09",
+          "style": "lexical",
+          "q": "How do I make the session last longer with PERMANENT_SESSION_LIFETIME?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sessions.py:223",
+            "flask/src/flask/sansio/app.py:198",
+            "flask/docs/api.rst:101"
+          ]
+        },
+        {
+          "id": "q10",
+          "style": "lexical",
+          "q": "How do class-based views work with MethodView?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/views.rst:228",
+            "flask/docs/views.rst:1",
+            "flask/src/flask/views.py:138"
+          ]
+        },
+        {
+          "id": "q11",
+          "style": "lexical",
+          "q": "Which signal is sent when a request starts, and how do I subscribe to it?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/reqcontext.rst:204",
+            "flask/docs/api.rst:382",
+            "flask/docs/api.rst:333"
+          ]
+        },
+        {
+          "id": "q12",
+          "style": "paraphrase",
+          "q": "How can I send a large response to the client piece by piece instead of all at once?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:205",
+            "flask/docs/testing.rst:83",
+            "flask/docs/patterns/streaming.rst:1"
+          ]
+        },
+        {
+          "id": "q13",
+          "style": "lexical",
+          "q": "How do I flash a message and show it in the template?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/templates.rst:38",
+            "flask/docs/quickstart.rst:830",
+            "flask/src/flask/helpers.py:318"
+          ]
+        },
+        {
+          "id": "q14",
+          "style": "paraphrase",
+          "q": "How should I structure an app so I can create several instances with different settings, e.g. for testing?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/appfactories.rst:1",
+            "flask/docs/config.rst:657",
+            "flask/docs/config.rst:634"
+          ]
+        },
+        {
+          "id": "q15",
+          "style": "paraphrase",
+          "q": "How do I let users upload files and only accept certain extensions?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:14",
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/patterns/fileuploads.rst:170"
+          ]
+        },
+        {
+          "id": "q16",
+          "style": "lexical",
+          "q": "How do I add a custom command to the flask CLI?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/cli.rst:318",
+            "flask/docs/cli.rst:421",
+            "flask/docs/cli.rst:444"
+          ]
+        },
+        {
+          "id": "q17",
+          "style": "lexical",
+          "q": "How do I configure logging before the app is created with dictConfig?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/logging.rst:27",
+            "flask/src/flask/logging.py:1",
+            "flask/docs/testing.rst:35"
+          ]
+        },
+        {
+          "id": "q18",
+          "style": "lexical",
+          "q": "Can I write async view functions in Flask?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/async-await.rst:1",
+            "flask/docs/async-await.rst:86",
+            "flask/docs/async-await.rst:27"
+          ]
+        },
+        {
+          "id": "q19",
+          "style": "lexical",
+          "q": "How do I run Flask in production with gunicorn?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/gunicorn.rst:1",
+            "flask/docs/deploying/gunicorn.rst:74",
+            "flask/docs/deploying/gevent.rst:1"
+          ]
+        },
+        {
+          "id": "q20",
+          "style": "paraphrase",
+          "q": "My app runs behind nginx and sees the wrong client IP and scheme. How do I fix that?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/proxy_fix.rst:1",
+            "flask/docs/quickstart.rst:876",
+            "flask/docs/deploying/nginx.rst:41"
+          ]
+        },
+        {
+          "id": "q21",
+          "style": "lexical",
+          "q": "What does before_request do and what happens if it returns a value?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:459",
+            "flask/docs/patterns/deferredcallbacks.rst:1",
+            "flask/src/flask/sansio/blueprints.py:553"
+          ]
+        },
+        {
+          "id": "q22",
+          "style": "lexical",
+          "q": "How does the tutorial initialize the SQLite database with an init-db command?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/database.rst:1",
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:195"
+          ]
+        },
+        {
+          "id": "q23",
+          "style": "paraphrase",
+          "q": "Which HTTP security headers does Flask recommend setting?",
+          "rank": 2,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/web-security.rst:153",
+            "flask/docs/web-security.rst:163",
+            "flask/docs/web-security.rst:175"
+          ]
+        },
+        {
+          "id": "q24",
+          "style": "lexical",
+          "q": "What is url_value_preprocessor used for?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/blueprints.py:612",
+            "flask/src/flask/sansio/scaffold.py:558",
+            "flask/docs/patterns/urlprocessors.rst:64"
+          ]
+        },
+        {
+          "id": "q25",
+          "style": "lexical",
+          "q": "How do I inject variables into every template with a context processor?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:167",
+            "flask/src/flask/app.py:506",
+            "flask/src/flask/sansio/scaffold.py:541"
+          ]
+        },
+        {
+          "id": "q26",
+          "style": "lexical",
+          "q": "What does the SERVER_NAME config do?",
+          "rank": null,
+          "recall5": 0,
+          "top3": [
+            "flask/src/flask/app.py:464",
+            "flask/src/flask/app.py:425",
+            "flask/src/flask/app.py:605"
+          ]
+        },
+        {
+          "id": "q27",
+          "style": "paraphrase",
+          "q": "Where should I keep config files and data that must not be committed to version control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/factory.rst:78",
+            "flask/docs/config.rst:742",
+            "flask/docs/tutorial/layout.rst:1"
+          ]
+        },
+        {
+          "id": "q28",
+          "style": "lexical",
+          "q": "How do I customize JSON serialization with a JSON provider?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/CHANGES.rst:285",
+            "flask/src/flask/json/provider.py:1",
+            "flask/docs/quickstart.rst:732"
+          ]
+        },
+        {
+          "id": "q29",
+          "style": "paraphrase",
+          "q": "How do I write tests that send fake requests to my app?",
+          "rank": 6,
+          "recall5": 0,
+          "top3": [
+            "flask/docs/tutorial/tests.rst:167",
+            "flask/docs/reqcontext.rst:221",
+            "flask/docs/config.rst:22"
+          ]
+        },
+        {
+          "id": "q30",
+          "style": "lexical",
+          "q": "How are session cookies signed by SecureCookieSessionInterface?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:284",
+            "flask/docs/api.rst:101",
+            "flask/docs/web-security.rst:255"
+          ]
+        },
+        {
+          "id": "q31",
+          "style": "lexical",
+          "q": "What does make_response let me do in a view?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:146",
+            "flask/docs/quickstart.rst:719",
+            "flask/docs/quickstart.rst:598"
+          ]
+        },
+        {
+          "id": "q32",
+          "style": "lexical",
+          "q": "What does SESSION_COOKIE_SAMESITE control?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:208",
+            "flask/docs/config.rst:421",
+            "flask/docs/web-security.rst:212"
+          ]
+        },
+        {
+          "id": "q33",
+          "style": "paraphrase",
+          "q": "What changed in Flask version 3.1.0?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/CHANGES.rst:36",
+            "flask/src/flask/cli.py:600",
+            "flask/CHANGES.rst:1527"
+          ]
+        },
+        {
+          "id": "q34",
+          "style": "lexical",
+          "q": "How do I stop a request early with an HTTP error using abort?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/quickstart.rst:640",
+            "flask/docs/errorhandling.rst:258",
+            "flask/docs/tutorial/blog.rst:190"
+          ]
+        },
+        {
+          "id": "q35",
+          "style": "paraphrase",
+          "q": "How do I keep the request available inside a generator that streams a response?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:63",
+            "flask/docs/patterns/streaming.rst:49",
+            "flask/docs/patterns/streaming.rst:1"
+          ]
+        },
+        {
+          "id": "q36",
+          "style": "paraphrase",
+          "q": "How do I break a big application into smaller reusable components?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/packages.rst:127",
+            "flask/docs/patterns/packages.rst:21",
+            "flask/docs/blueprints.rst:1"
+          ]
+        },
+        {
+          "id": "q37",
+          "style": "paraphrase",
+          "q": "How do I turn on the interactive debugger and auto reload during development?",
+          "rank": 3,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/src/flask/sansio/app.py:549",
+            "flask/docs/server.rst:1",
+            "flask/docs/debugging.rst:60"
+          ]
+        },
+        {
+          "id": "q38",
+          "style": "paraphrase",
+          "q": "How do I close the database connection automatically at the end of each request?",
+          "rank": 1,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:75",
+            "flask/docs/appcontext.rst:86"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "fields",
+      "all": {
+        "n": 38,
+        "hit1": 0.5263157894736842,
+        "hit3": 0.8947368421052632,
+        "hit5": 0.9736842105263158,
+        "mrr10": 0.713377192982456,
+        "recall5": 0.868421052631579
+      },
+      "lexical": {
+        "n": 24,
+        "hit1": 0.5416666666666666,
+        "hit3": 0.9166666666666666,
+        "hit5": 1,
+        "mrr10": 0.7479166666666667,
+        "recall5": 0.9166666666666666
+      },
+      "paraphrase": {
+        "n": 14,
+        "hit1": 0.5,
+        "hit3": 0.8571428571428571,
+        "hit5": 0.9285714285714286,
+        "mrr10": 0.6541666666666667,
+        "recall5": 0.7857142857142857
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "style": "lexical",
+          "q": "How do I register a blueprint under a URL prefix?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/blueprints.py:164",
+            "flask/src/flask/sansio/blueprints.py:357",
+            "flask/src/flask/sansio/blueprints.py:41"
+          ]
+        },
+        {
+          "id": "q02",
+          "style": "lexical",
+          "q": "What is SECRET_KEY used for?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/deploy.rst:51",
+            "flask/docs/config.rst:114",
+            "flask/docs/quickstart.rst:768"
+          ]
+        },
+        {
+          "id": "q03",
+          "style": "lexical",
+          "q": "How does send_from_directory protect against path traversal?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:533",
+            "flask/docs/patterns/favicon.rst:1",
+            "flask/src/flask/helpers.py:407"
+          ]
+        },
+        {
+          "id": "q04",
+          "style": "paraphrase",
+          "q": "When does Flask create the application context, and when is it torn down?",
+          "rank": 3,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/app.py:329",
+            "flask/docs/api.rst:433",
+            "flask/docs/appcontext.rst:140"
+          ]
+        },
+        {
+          "id": "q05",
+          "style": "lexical",
+          "q": "What is flask.g and how long does data stored on it live?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/tutorial/views.rst:211",
+            "flask/docs/appcontext.rst:86",
+            "flask/docs/testing.rst:83"
+          ]
+        },
+        {
+          "id": "q06",
+          "style": "lexical",
+          "q": "How do I generate an absolute URL with url_for?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:191",
+            "flask/src/flask/helpers.py:186",
+            "flask/src/flask/app.py:1041"
+          ]
+        },
+        {
+          "id": "q07",
+          "style": "paraphrase",
+          "q": "How can I show my own page when a URL is not found?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:284",
+            "flask/docs/blueprints.rst:48",
+            "flask/docs/quickstart.rst:640"
+          ]
+        },
+        {
+          "id": "q08",
+          "style": "lexical",
+          "q": "What does MAX_CONTENT_LENGTH limit?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/wrappers.py:59",
+            "flask/docs/config.rst:320",
+            "flask/docs/patterns/fileuploads.rst:128"
+          ]
+        },
+        {
+          "id": "q09",
+          "style": "lexical",
+          "q": "How do I make the session last longer with PERMANENT_SESSION_LIFETIME?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/app.py:198",
+            "flask/docs/config.rst:214",
+            "flask/src/flask/sessions.py:223"
+          ]
+        },
+        {
+          "id": "q10",
+          "style": "lexical",
+          "q": "How do class-based views work with MethodView?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/views.py:138",
+            "flask/docs/views.rst:228",
+            "flask/docs/views.rst:1"
+          ]
+        },
+        {
+          "id": "q11",
+          "style": "lexical",
+          "q": "Which signal is sent when a request starts, and how do I subscribe to it?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/reqcontext.rst:204",
+            "flask/docs/api.rst:333",
+            "flask/docs/api.rst:382"
+          ]
+        },
+        {
+          "id": "q12",
+          "style": "paraphrase",
+          "q": "How can I send a large response to the client piece by piece instead of all at once?",
+          "rank": 5,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:205",
+            "flask/docs/testing.rst:83",
+            "flask/docs/testing.rst:152"
+          ]
+        },
+        {
+          "id": "q13",
+          "style": "lexical",
+          "q": "How do I flash a message and show it in the template?",
+          "rank": 4,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/tutorial/templates.rst:38",
+            "flask/docs/templating.rst:31",
+            "flask/docs/quickstart.rst:830"
+          ]
+        },
+        {
+          "id": "q14",
+          "style": "paraphrase",
+          "q": "How should I structure an app so I can create several instances with different settings, e.g. for testing?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/appfactories.rst:1",
+            "flask/docs/config.rst:657",
+            "flask/src/flask/sansio/app.py:235"
+          ]
+        },
+        {
+          "id": "q15",
+          "style": "paraphrase",
+          "q": "How do I let users upload files and only accept certain extensions?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:14",
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/patterns/fileuploads.rst:170"
+          ]
+        },
+        {
+          "id": "q16",
+          "style": "lexical",
+          "q": "How do I add a custom command to the flask CLI?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/cli.rst:421",
+            "flask/docs/cli.rst:318",
+            "flask/docs/cli.rst:444"
+          ]
+        },
+        {
+          "id": "q17",
+          "style": "lexical",
+          "q": "How do I configure logging before the app is created with dictConfig?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/logging.rst:27",
+            "flask/src/flask/logging.py:1",
+            "flask/docs/testing.rst:35"
+          ]
+        },
+        {
+          "id": "q18",
+          "style": "lexical",
+          "q": "Can I write async view functions in Flask?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/async-await.rst:1",
+            "flask/docs/async-await.rst:86",
+            "flask/docs/async-await.rst:27"
+          ]
+        },
+        {
+          "id": "q19",
+          "style": "lexical",
+          "q": "How do I run Flask in production with gunicorn?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/gunicorn.rst:74",
+            "flask/docs/deploying/gunicorn.rst:1",
+            "flask/docs/deploying/index.rst:17"
+          ]
+        },
+        {
+          "id": "q20",
+          "style": "paraphrase",
+          "q": "My app runs behind nginx and sees the wrong client IP and scheme. How do I fix that?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/proxy_fix.rst:1",
+            "flask/docs/quickstart.rst:876",
+            "flask/docs/deploying/nginx.rst:41"
+          ]
+        },
+        {
+          "id": "q21",
+          "style": "lexical",
+          "q": "What does before_request do and what happens if it returns a value?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:459",
+            "flask/docs/patterns/deferredcallbacks.rst:1",
+            "flask/src/flask/app.py:1271"
+          ]
+        },
+        {
+          "id": "q22",
+          "style": "lexical",
+          "q": "How does the tutorial initialize the SQLite database with an init-db command?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/sqlite3.rst:129",
+            "flask/docs/tutorial/database.rst:195",
+            "flask/docs/tutorial/database.rst:1"
+          ]
+        },
+        {
+          "id": "q23",
+          "style": "paraphrase",
+          "q": "Which HTTP security headers does Flask recommend setting?",
+          "rank": 2,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/web-security.rst:153",
+            "flask/docs/web-security.rst:163",
+            "flask/docs/web-security.rst:212"
+          ]
+        },
+        {
+          "id": "q24",
+          "style": "lexical",
+          "q": "What is url_value_preprocessor used for?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:558",
+            "flask/src/flask/sansio/blueprints.py:612",
+            "flask/docs/patterns/urlprocessors.rst:64"
+          ]
+        },
+        {
+          "id": "q25",
+          "style": "lexical",
+          "q": "How do I inject variables into every template with a context processor?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:167",
+            "flask/src/flask/app.py:506",
+            "flask/src/flask/sansio/scaffold.py:541"
+          ]
+        },
+        {
+          "id": "q26",
+          "style": "lexical",
+          "q": "What does the SERVER_NAME config do?",
+          "rank": 5,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/app.py:464",
+            "flask/src/flask/app.py:425",
+            "flask/src/flask/app.py:605"
+          ]
+        },
+        {
+          "id": "q27",
+          "style": "paraphrase",
+          "q": "Where should I keep config files and data that must not be committed to version control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/factory.rst:78",
+            "flask/docs/config.rst:742",
+            "flask/docs/tutorial/layout.rst:1"
+          ]
+        },
+        {
+          "id": "q28",
+          "style": "lexical",
+          "q": "How do I customize JSON serialization with a JSON provider?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/json/provider.py:1",
+            "flask/CHANGES.rst:285",
+            "flask/docs/quickstart.rst:732"
+          ]
+        },
+        {
+          "id": "q29",
+          "style": "paraphrase",
+          "q": "How do I write tests that send fake requests to my app?",
+          "rank": 8,
+          "recall5": 0,
+          "top3": [
+            "flask/docs/tutorial/tests.rst:167",
+            "flask/docs/reqcontext.rst:221",
+            "flask/docs/testing.rst:152"
+          ]
+        },
+        {
+          "id": "q30",
+          "style": "lexical",
+          "q": "How are session cookies signed by SecureCookieSessionInterface?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:284",
+            "flask/src/flask/sessions.py:323",
+            "flask/src/flask/sessions.py:303"
+          ]
+        },
+        {
+          "id": "q31",
+          "style": "lexical",
+          "q": "What does make_response let me do in a view?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/app.py:1218",
+            "flask/src/flask/helpers.py:146",
+            "flask/src/flask/app.py:1129"
+          ]
+        },
+        {
+          "id": "q32",
+          "style": "lexical",
+          "q": "What does SESSION_COOKIE_SAMESITE control?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:208",
+            "flask/docs/config.rst:421",
+            "flask/docs/config.rst:164"
+          ]
+        },
+        {
+          "id": "q33",
+          "style": "paraphrase",
+          "q": "What changed in Flask version 3.1.0?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/CHANGES.rst:36",
+            "flask/CHANGES.rst:1207",
+            "flask/CHANGES.rst:1527"
+          ]
+        },
+        {
+          "id": "q34",
+          "style": "lexical",
+          "q": "How do I stop a request early with an HTTP error using abort?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/quickstart.rst:640",
+            "flask/docs/errorhandling.rst:258",
+            "flask/docs/tutorial/blog.rst:190"
+          ]
+        },
+        {
+          "id": "q35",
+          "style": "paraphrase",
+          "q": "How do I keep the request available inside a generator that streams a response?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:63",
+            "flask/docs/patterns/streaming.rst:49",
+            "flask/docs/patterns/streaming.rst:1"
+          ]
+        },
+        {
+          "id": "q36",
+          "style": "paraphrase",
+          "q": "How do I break a big application into smaller reusable components?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/packages.rst:127",
+            "flask/docs/patterns/packages.rst:21",
+            "flask/docs/blueprints.rst:1"
+          ]
+        },
+        {
+          "id": "q37",
+          "style": "paraphrase",
+          "q": "How do I turn on the interactive debugger and auto reload during development?",
+          "rank": 3,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/src/flask/sansio/app.py:549",
+            "flask/docs/server.rst:1",
+            "flask/docs/debugging.rst:60"
+          ]
+        },
+        {
+          "id": "q38",
+          "style": "paraphrase",
+          "q": "How do I close the database connection automatically at the end of each request?",
+          "rank": 1,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:75",
+            "flask/docs/appcontext.rst:86"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "fusion",
+      "all": {
+        "n": 38,
+        "hit1": 0.6052631578947368,
+        "hit3": 0.9210526315789473,
+        "hit5": 0.9736842105263158,
+        "mrr10": 0.7612155388471177,
+        "recall5": 0.8421052631578947
+      },
+      "lexical": {
+        "n": 24,
+        "hit1": 0.7083333333333334,
+        "hit3": 1,
+        "hit5": 1,
+        "mrr10": 0.8472222222222222,
+        "recall5": 0.9166666666666666
+      },
+      "paraphrase": {
+        "n": 14,
+        "hit1": 0.42857142857142855,
+        "hit3": 0.7857142857142857,
+        "hit5": 0.9285714285714286,
+        "mrr10": 0.6137755102040815,
+        "recall5": 0.7142857142857143
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "style": "lexical",
+          "q": "How do I register a blueprint under a URL prefix?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:123",
+            "flask/src/flask/sansio/blueprints.py:164",
+            "flask/src/flask/sansio/blueprints.py:357"
+          ]
+        },
+        {
+          "id": "q02",
+          "style": "lexical",
+          "q": "What is SECRET_KEY used for?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/quickstart.rst:768",
+            "flask/docs/tutorial/deploy.rst:51",
+            "flask/docs/config.rst:114"
+          ]
+        },
+        {
+          "id": "q03",
+          "style": "lexical",
+          "q": "How does send_from_directory protect against path traversal?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:533",
+            "flask/docs/patterns/favicon.rst:1",
+            "flask/src/flask/helpers.py:407"
+          ]
+        },
+        {
+          "id": "q04",
+          "style": "paraphrase",
+          "q": "When does Flask create the application context, and when is it torn down?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/app.py:329",
+            "flask/docs/appcontext.rst:140",
+            "flask/docs/api.rst:433"
+          ]
+        },
+        {
+          "id": "q05",
+          "style": "lexical",
+          "q": "What is flask.g and how long does data stored on it live?",
+          "rank": 2,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/tutorial/views.rst:211",
+            "flask/docs/appcontext.rst:86",
+            "flask/docs/patterns/celery.rst:1"
+          ]
+        },
+        {
+          "id": "q06",
+          "style": "lexical",
+          "q": "How do I generate an absolute URL with url_for?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/blueprints.rst:191",
+            "flask/src/flask/helpers.py:186",
+            "flask/src/flask/app.py:1041"
+          ]
+        },
+        {
+          "id": "q07",
+          "style": "paraphrase",
+          "q": "How can I show my own page when a URL is not found?",
+          "rank": 4,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/blueprints.rst:48",
+            "flask/docs/blueprints.rst:284",
+            "flask/docs/api.rst:586"
+          ]
+        },
+        {
+          "id": "q08",
+          "style": "lexical",
+          "q": "What does MAX_CONTENT_LENGTH limit?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/wrappers.py:59",
+            "flask/docs/config.rst:320",
+            "flask/docs/patterns/fileuploads.rst:128"
+          ]
+        },
+        {
+          "id": "q09",
+          "style": "lexical",
+          "q": "How do I make the session last longer with PERMANENT_SESSION_LIFETIME?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/app.py:198",
+            "flask/src/flask/sessions.py:223",
+            "flask/docs/config.rst:214"
+          ]
+        },
+        {
+          "id": "q10",
+          "style": "lexical",
+          "q": "How do class-based views work with MethodView?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/views.rst:1",
+            "flask/docs/views.rst:228",
+            "flask/src/flask/views.py:138"
+          ]
+        },
+        {
+          "id": "q11",
+          "style": "lexical",
+          "q": "Which signal is sent when a request starts, and how do I subscribe to it?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/api.rst:382",
+            "flask/docs/signals.rst:27",
+            "flask/docs/api.rst:333"
+          ]
+        },
+        {
+          "id": "q12",
+          "style": "paraphrase",
+          "q": "How can I send a large response to the client piece by piece instead of all at once?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:205",
+            "flask/docs/testing.rst:83",
+            "flask/docs/patterns/streaming.rst:1"
+          ]
+        },
+        {
+          "id": "q13",
+          "style": "lexical",
+          "q": "How do I flash a message and show it in the template?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/templates.rst:38",
+            "flask/docs/patterns/flashing.rst:91",
+            "flask/docs/patterns/flashing.rst:14"
+          ]
+        },
+        {
+          "id": "q14",
+          "style": "paraphrase",
+          "q": "How should I structure an app so I can create several instances with different settings, e.g. for testing?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/patterns/appfactories.rst:1",
+            "flask/docs/config.rst:634",
+            "flask/docs/config.rst:657"
+          ]
+        },
+        {
+          "id": "q15",
+          "style": "paraphrase",
+          "q": "How do I let users upload files and only accept certain extensions?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/fileuploads.rst:14",
+            "flask/docs/patterns/fileuploads.rst:86",
+            "flask/docs/patterns/fileuploads.rst:128"
+          ]
+        },
+        {
+          "id": "q16",
+          "style": "lexical",
+          "q": "How do I add a custom command to the flask CLI?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/cli.rst:318",
+            "flask/docs/cli.rst:421",
+            "flask/docs/cli.rst:444"
+          ]
+        },
+        {
+          "id": "q17",
+          "style": "lexical",
+          "q": "How do I configure logging before the app is created with dictConfig?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/logging.rst:27",
+            "flask/docs/logging.rst:59",
+            "flask/src/flask/logging.py:1"
+          ]
+        },
+        {
+          "id": "q18",
+          "style": "lexical",
+          "q": "Can I write async view functions in Flask?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/async-await.rst:1",
+            "flask/docs/async-await.rst:27",
+            "flask/docs/async-await.rst:86"
+          ]
+        },
+        {
+          "id": "q19",
+          "style": "lexical",
+          "q": "How do I run Flask in production with gunicorn?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/gunicorn.rst:74",
+            "flask/docs/deploying/gunicorn.rst:1",
+            "flask/docs/deploying/gunicorn.rst:39"
+          ]
+        },
+        {
+          "id": "q20",
+          "style": "paraphrase",
+          "q": "My app runs behind nginx and sees the wrong client IP and scheme. How do I fix that?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/deploying/proxy_fix.rst:1",
+            "flask/docs/quickstart.rst:876",
+            "flask/docs/deploying/nginx.rst:41"
+          ]
+        },
+        {
+          "id": "q21",
+          "style": "lexical",
+          "q": "What does before_request do and what happens if it returns a value?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:459",
+            "flask/src/flask/app.py:1271",
+            "flask/docs/patterns/deferredcallbacks.rst:1"
+          ]
+        },
+        {
+          "id": "q22",
+          "style": "lexical",
+          "q": "How does the tutorial initialize the SQLite database with an init-db command?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/database.rst:195",
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:88"
+          ]
+        },
+        {
+          "id": "q23",
+          "style": "paraphrase",
+          "q": "Which HTTP security headers does Flask recommend setting?",
+          "rank": 2,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/web-security.rst:153",
+            "flask/docs/web-security.rst:163",
+            "flask/docs/web-security.rst:175"
+          ]
+        },
+        {
+          "id": "q24",
+          "style": "lexical",
+          "q": "What is url_value_preprocessor used for?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sansio/scaffold.py:558",
+            "flask/src/flask/sansio/blueprints.py:612",
+            "flask/docs/patterns/urlprocessors.rst:64"
+          ]
+        },
+        {
+          "id": "q25",
+          "style": "lexical",
+          "q": "How do I inject variables into every template with a context processor?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/templating.rst:167",
+            "flask/src/flask/sansio/scaffold.py:541",
+            "flask/src/flask/app.py:506"
+          ]
+        },
+        {
+          "id": "q26",
+          "style": "lexical",
+          "q": "What does the SERVER_NAME config do?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/app.py:425",
+            "flask/src/flask/app.py:464",
+            "flask/docs/config.rst:266"
+          ]
+        },
+        {
+          "id": "q27",
+          "style": "paraphrase",
+          "q": "Where should I keep config files and data that must not be committed to version control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/tutorial/factory.rst:78",
+            "flask/docs/tutorial/layout.rst:1",
+            "flask/docs/config.rst:742"
+          ]
+        },
+        {
+          "id": "q28",
+          "style": "lexical",
+          "q": "How do I customize JSON serialization with a JSON provider?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/CHANGES.rst:285",
+            "flask/src/flask/json/provider.py:1",
+            "flask/docs/quickstart.rst:732"
+          ]
+        },
+        {
+          "id": "q29",
+          "style": "paraphrase",
+          "q": "How do I write tests that send fake requests to my app?",
+          "rank": 5,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/reqcontext.rst:221",
+            "flask/docs/tutorial/tests.rst:167",
+            "flask/docs/testing.rst:22"
+          ]
+        },
+        {
+          "id": "q30",
+          "style": "lexical",
+          "q": "How are session cookies signed by SecureCookieSessionInterface?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/sessions.py:284",
+            "flask/src/flask/sessions.py:57",
+            "flask/docs/web-security.rst:212"
+          ]
+        },
+        {
+          "id": "q31",
+          "style": "lexical",
+          "q": "What does make_response let me do in a view?",
+          "rank": 2,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/app.py:1218",
+            "flask/src/flask/helpers.py:146",
+            "flask/src/flask/app.py:879"
+          ]
+        },
+        {
+          "id": "q32",
+          "style": "lexical",
+          "q": "What does SESSION_COOKIE_SAMESITE control?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/config.rst:421",
+            "flask/src/flask/sessions.py:208",
+            "flask/src/flask/sessions.py:337"
+          ]
+        },
+        {
+          "id": "q33",
+          "style": "paraphrase",
+          "q": "What changed in Flask version 3.1.0?",
+          "rank": 7,
+          "recall5": 0,
+          "top3": [
+            "flask/CHANGES.rst:1207",
+            "flask/src/flask/cli.py:600",
+            "flask/CHANGES.rst:103"
+          ]
+        },
+        {
+          "id": "q34",
+          "style": "lexical",
+          "q": "How do I stop a request early with an HTTP error using abort?",
+          "rank": 1,
+          "recall5": 0.5,
+          "top3": [
+            "flask/docs/quickstart.rst:640",
+            "flask/docs/errorhandling.rst:258",
+            "flask/docs/tutorial/blog.rst:190"
+          ]
+        },
+        {
+          "id": "q35",
+          "style": "paraphrase",
+          "q": "How do I keep the request available inside a generator that streams a response?",
+          "rank": 1,
+          "recall5": 1,
+          "top3": [
+            "flask/src/flask/helpers.py:63",
+            "flask/docs/patterns/streaming.rst:49",
+            "flask/docs/patterns/streaming.rst:1"
+          ]
+        },
+        {
+          "id": "q36",
+          "style": "paraphrase",
+          "q": "How do I break a big application into smaller reusable components?",
+          "rank": 3,
+          "recall5": 1,
+          "top3": [
+            "flask/docs/patterns/packages.rst:21",
+            "flask/docs/patterns/packages.rst:127",
+            "flask/docs/blueprints.rst:1"
+          ]
+        },
+        {
+          "id": "q37",
+          "style": "paraphrase",
+          "q": "How do I turn on the interactive debugger and auto reload during development?",
+          "rank": 3,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/src/flask/sansio/app.py:549",
+            "flask/docs/server.rst:1",
+            "flask/docs/quickstart.rst:87"
+          ]
+        },
+        {
+          "id": "q38",
+          "style": "paraphrase",
+          "q": "How do I close the database connection automatically at the end of each request?",
+          "rank": 1,
+          "recall5": 0.6666666666666666,
+          "top3": [
+            "flask/docs/patterns/sqlite3.rst:1",
+            "flask/docs/tutorial/database.rst:75",
+            "flask/docs/tutorial/database.rst:24"
+          ]
+        }
+      ]
+    }
+  ]
+}
