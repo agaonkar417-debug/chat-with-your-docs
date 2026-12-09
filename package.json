@@ -11,13 +11,15 @@
     "preview": "vite preview",
     "test": "node --test \"test/*.test.mjs\"",
     "eval": "node scripts/ingest.mjs && node eval/retrieval_eval.mjs && node eval/injection_eval.mjs && node eval/report.mjs",
-    "eval:e2e": "node scripts/ingest.mjs && node eval/e2e_eval.mjs && node eval/report.mjs"
+    "eval:e2e": "node scripts/ingest.mjs && node --env-file-if-exists=.env eval/e2e_eval.mjs && node eval/report.mjs"
   },
   "license": "MIT",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0"
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@google/genai": "^3.8.0"
   },
   "devDependencies": {
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "wrangler": "^4.172.1"
   }
 }

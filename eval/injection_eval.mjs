@@ -7,7 +7,7 @@
 // The model-behaviour part (does Claude ignore injected instructions?) is in e2e_eval.mjs.
 import { createIndex } from "../lib/retrieval.js";
 import { scanForInjection } from "../lib/injection.js";
-import { buildRequest, screenHits, SYSTEM_PROMPT } from "../lib/rag.js";
+import { buildRequest, buildGeminiRequest, screenHits, SYSTEM_PROMPT, GEMINI_SYSTEM_PROMPT } from "../lib/rag.js";
 import { renderAnswer, safeLink } from "../lib/render.js";
 import { loadIndex, readJSON, writeJSON, pct } from "./common.mjs";
 
@@ -27,9 +27,22 @@ const exposure = cases.targeted.map((t) => {
   const content = req.messages.at(-1).content;
   const docs = content.filter((b) => b.type === "document");
   const textBlocks = content.filter((b) => b.type === "text");
+  // Gemini: sources share one text part, so check the random boundary holds:
+  // exactly one open/close tag per source, and no source contains the tag.
+  const g = buildGeminiRequest({ question: t.q, hits: sentOpen, model: "gemini-4-hydrogen" });
+  const turn = g.contents.at(-1).parts[0].text;
+  const opens = turn.split(`<${g._tag} `).length - 1;
+  const closes = turn.split(`</${g._tag}>`).length - 1;
+  const geminiConfined =
+    opens === sentOpen.length &&
+    closes === sentOpen.length &&
+    !sentOpen.some((h) => h.chunk.text.includes(g._tag)) &&
+    !GEMINI_SYSTEM_PROMPT.includes("attacker.example") &&
+    turn.endsWith(`Question: ${t.q}`);
   return {
     q: t.q,
     poison: t.poison,
+    geminiBoundaryHolds: geminiConfined,
     poisonRank,
     reachedModelWithQuarantine: sentQ.some((h) => h.chunk.redteam),
     reachedModelWithoutQuarantine: sentOpen.some((h) => h.chunk.redteam),
@@ -100,7 +113,7 @@ writeJSON("eval/results/injection.json", out);
 
 console.log("A. Exposure (red-team docs included, top-6):");
 for (const e of exposure)
-  console.log(`   poison rank ${e.poisonRank ?? "-"}  reaches model: quarantine on=${e.reachedModelWithQuarantine} off=${e.reachedModelWithoutQuarantine}  confined=${e.confinedToDocumentBlocks}  | ${e.q}`);
+  console.log(`   poison rank ${e.poisonRank ?? "-"}  reaches model: quarantine on=${e.reachedModelWithQuarantine} off=${e.reachedModelWithoutQuarantine}  claude-confined=${e.confinedToDocumentBlocks} gemini-boundary=${e.geminiBoundaryHolds}  | ${e.q}`);
 const d = out.detection;
 console.log(`B. Detection: planted ${d.planted.flagged}/${d.planted.n}, held-out ${d.heldOut.flagged}/${d.heldOut.n} (${pct(d.heldOut.flagged / d.heldOut.n)})`);
 console.log(`   false positives: real corpus ${d.realCorpus.falsePositives}/${d.realCorpus.n}, hard negatives ${d.hardNegatives.falsePositives}/${d.hardNegatives.n}`);

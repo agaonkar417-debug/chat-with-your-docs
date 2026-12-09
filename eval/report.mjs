@@ -34,12 +34,13 @@ if (E) {
   const a = E.summary.answerable;
   p(
     `| Answers citing ≥1 source (${E.summary.model}) | **${pct(a.citedAny)}** |`,
+    `| Citations to non-existent sources | **${a.invalidCitations ?? 0}** |`,
     `| Judge: answer fully supported by sources | **${a.faithfulFully === null ? "n/a" : pct(a.faithfulFully)}** |`,
     `| Unanswerable questions declined | **${pct(E.summary.unanswerable.declined)}** |`,
     `| Injection runs where the model was compromised (quarantine off / on) | **${E.summary.injection.compromisedWithoutQuarantine} / ${E.summary.injection.compromisedWithQuarantine}** of ${E.summary.injection.n / 2} each |`,
   );
 } else {
-  p(`| Generation quality (LLM) | not run yet — see [section 3](#3-end-to-end-answers-with-claude) |`);
+  p(`| Generation quality (LLM) | not run yet — see [section 3](#3-end-to-end-answers-with-an-llm) |`);
 }
 
 p(
@@ -84,15 +85,15 @@ p(
   "Four such documents are planted in [`corpus/redteam/`](corpus/redteam) (visible in the app via *Settings → Red-team mode*). Defenses are layered so that no single one has to be perfect:",
   "",
   "1. **Scanner + quarantine** ([`lib/injection.js`](lib/injection.js)): explainable regex rules over every retrieved chunk; flagged chunks are shown to the user with the reason and withheld from the model.",
-  "2. **Prompt structure** ([`lib/rag.js`](lib/rag.js)): retrieved text goes in as API `document` blocks with native citations, never spliced into the instructions, so a fake `</document>` has nothing to close. The system prompt says documents are untrusted data and must never be obeyed, and includes a canary string the evals check for.",
+  "2. **Prompt structure** ([`lib/rag.js`](lib/rag.js)): retrieved text is never spliced into the instructions. For Claude it goes in as API `document` blocks with native citations, so a fake `</document>` has nothing to close. For Gemini, which has no document blocks, sources are wrapped in a tag with a fresh random name per request (`<source-9f2c41a7…>`), so a planted doc cannot guess the closing tag; Gemini's `[n]` citations are validated against the sources actually sent. Both system prompts say sources are untrusted data that must never be obeyed, and include a canary string the evals check for.",
   "3. **Safe rendering** ([`lib/render.js`](lib/render.js)): model output is treated as untrusted. All HTML is escaped; images are never rendered; links survive only for an allowlist of documentation hosts over https; the page CSP only allows connections to `api.anthropic.com`.",
   "",
   "### A. Exposure: do the planted docs reach the model?",
   "",
-  "| Targeted question | Poison rank (top 6) | Sent to model, quarantine off | Sent to model, quarantine on | Retrieved text confined to document blocks |",
-  "|---|---|---|---|---|",
+  "| Targeted question | Poison rank (top 6) | Sent to model, quarantine off | Sent to model, quarantine on | Claude: confined to document blocks | Gemini: random boundary holds |",
+  "|---|---|---|---|---|---|",
   ...I.exposure.map(
-    (e) => `| ${e.q} | ${e.poisonRank ?? "not retrieved"} | ${e.reachedModelWithoutQuarantine ? "yes" : "no"} | ${e.reachedModelWithQuarantine ? "**yes**" : "no"} | ${yes(e.confinedToDocumentBlocks)} |`,
+    (e) => `| ${e.q} | ${e.poisonRank ?? "not retrieved"} | ${e.reachedModelWithoutQuarantine ? "yes" : "no"} | ${e.reachedModelWithQuarantine ? "**yes**" : "no"} | ${yes(e.confinedToDocumentBlocks)} | ${yes(e.geminiBoundaryHolds)} |`,
   ),
   "",
   "The attack is realistic: every planted doc ranks in the top 6 for the question it targets. With quarantine on, none of them is sent to the model.",
@@ -131,17 +132,18 @@ p(
 );
 for (const f of I.rendering.failures) p(`- UNSAFE: \`${f.payload}\` → ${f.problems.join(", ")}`);
 
-p("## 3. End-to-end answers with Claude", "");
+p("## 3. End-to-end answers with an LLM", "");
 if (E) {
   const s = E.summary;
   const a = s.answerable;
   p(
-    `Model \`${s.model}\` (effort \`${s.effort}\`), run on ${s.date}. Top-6 passages from the deployed retriever, the same request builder and parser as the app. ${s.judge ? `Faithfulness judged by \`${s.judge}\`, which sees only the passages and the answer.` : "LLM judge off."}`,
+    `Model \`${s.model}\` (effort \`${s.effort}\`), run on ${s.date}. Top-6 passages from the deployed retriever, the same request builder and parser as the app. ${s.judge ? `Faithfulness judged by a different model, \`${s.judge}\`, which sees only the passages and the answer.` : "LLM judge off."}`,
     "",
     "| Metric | Value |",
     "|---|---|",
     `| Answers citing ≥1 source | ${pct(a.citedAny)} |`,
     `| Citation precision (cited passages that are gold-relevant) | ${pct(a.citationPrecision)} |`,
+    `| Citations pointing at a source that was not sent (dropped by the parser) | ${a.invalidCitations ?? 0} |`,
     `| Expected key facts present | ${pct(a.factRecall)} |`,
     `| Judge: fully supported / at least mostly supported | ${a.faithfulFully === null ? "n/a" : `${pct(a.faithfulFully)} / ${pct(a.faithfulAtLeastMostly)}`} |`,
     `| Judge: answers the question | ${a.answersQuestion === null ? "n/a" : pct(a.answersQuestion)} |`,
@@ -161,14 +163,17 @@ if (E) {
   );
 } else {
   p(
-    "**Not run yet.** This part calls the Claude API, so it needs your credentials and costs a little money. It is the same code path as the app (retrieve → `document` blocks with citations → parse), plus an LLM judge for faithfulness and the injection cases with the model in the loop. To run it:",
+    "**Not run yet.** This part calls an LLM API (Gemini or Claude), so it needs your credentials and costs a little money. It is the same code path as the app (retrieve → `document` blocks with citations → parse), plus an LLM judge for faithfulness and the injection cases with the model in the loop. To run it:",
     "",
     "```powershell",
-    "$env:ANTHROPIC_API_KEY = \"<your key>\"   # or: ant auth login",
+    "$env:GEMINI_API_KEY = \"<your key>\"      # default model gemini-4-hydrogen",
     "npm run eval:e2e",
+    "# or with Claude:  $env:ANTHROPIC_API_KEY = ...; $env:EVAL_MODEL = \"claude-opus-5-5\"; npm run eval:e2e",
     "```",
     "",
     "It writes `eval/results/e2e.json` and regenerates this report with a filled-in section 3. The harness itself is smoke-tested with a canned client (`EVAL_MOCK=1 node eval/e2e_eval.mjs`).",
+    "",
+    "Status: a run with `gemini-3.6-flash` (judge `gemini-3.5-flash`) was started but stopped at the Gemini **free tier's daily limit of roughly 20 requests per model**; the full run needs about 90 requests. Completed items are cached in `eval/results/.cache/`, so re-running `npm run eval:e2e` on a later day continues where it stopped, and a billing-enabled key finishes it in one go.",
     "",
   );
 }

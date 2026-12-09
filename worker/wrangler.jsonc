@@ -1,0 +1,16 @@
+{
+  // Free "answer server" for the public demo: holds the Gemini key so visitors
+  // without their own key still get answers. Deploy: npx wrangler deploy -c worker/wrangler.jsonc
+  "name": "chat-with-your-docs",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // Pages origin plus local dev; anything else is refused
+    "ALLOWED_ORIGINS": "https://agaonkar417-debug.github.io"
+  },
+  // Per-visitor limit (Cloudflare Workers rate-limiting binding, free plan)
+  "ratelimits": [
+    { "name": "PER_IP", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

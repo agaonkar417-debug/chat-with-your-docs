@@ -3,3 +3,10 @@ dist/
 public/index.json
 eval/results/e2e.mock.json
 .env
+eval/results/.cache/
+
+# Cloudflare Worker local secrets
+worker/.dev.vars
+.wrangler/
+worker/.wrangler/
+eval-run.log

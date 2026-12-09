@@ -3,7 +3,7 @@
   "chunks": 844,
   "questions": 38,
   "default": "fusion",
-  "perQueryMs": 1.54,
+  "perQueryMs": 1.36,
   "results": [
     {
       "variant": "plain",
