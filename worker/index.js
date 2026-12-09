@@ -11,7 +11,7 @@ import { buildGeminiRequest } from "../lib/rag.js";
 const CHUNKS = new Map(corpus.chunks.map((c) => [c.id, c]));
 // Free-tier models, in fallback order. Each has its own daily quota on a free
 // key, so falling through them multiplies the demo's capacity.
-const CHAIN = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-4-hydrogen"];
+const CHAIN = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
 const MODELS = new Set(CHAIN);
 const MAX_Q = 600;
 const MAX_IDS = 8;
@@ -81,7 +81,7 @@ export default {
         try {
         upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:streamGenerateContent?alt=sse`, {
           method: "POST",
-          signal: AbortSignal.timeout(25000), // time to first byte
+          signal: AbortSignal.timeout(15000), // time to first byte
           headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: JSON.stringify({
             contents: r.contents,
@@ -92,8 +92,7 @@ export default {
         } catch (e) {
           console.log("upstream timeout", m, e?.name);
           lastStatus = 504;
-          if (attempt === 0) continue;
-          break;
+          break; // a hung model: move on rather than wait again
         }
         if (upstream.ok) {
           used = m;
