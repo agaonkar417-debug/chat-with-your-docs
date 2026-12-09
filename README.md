@@ -2,7 +2,7 @@
 
 A retrieval-augmented assistant over a real codebase — the **Flask 3.1.3** source and documentation (106 files, 844 chunks). Ask a question; it retrieves the most relevant passages, has Claude answer from them, and shows **clickable citations** down to file and line range. It ships with an **eval report** and a **prompt-injection test suite**.
 
-**Live demo:** _set after deploy_ · **[Eval report](EVAL_REPORT.md)**
+**Live demo:** https://agaonkar417-debug.github.io/chat-with-your-docs/ · **[Eval report](EVAL_REPORT.md)**
 
 - Works without an API key (retrieval-only mode shows the top passages).
 - With your own Anthropic API key (Settings), you get a streamed, cited answer. The key stays in your browser and goes straight to `api.anthropic.com`; there is no backend.
